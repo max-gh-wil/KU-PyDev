@@ -25,19 +25,18 @@ kwota = float(input())
 print("Podaj horyzont inwestycji w latach")
 horyzont = int(input())
 print("Podaj profil ryzyka: niskie / średnie / wysokie")
-ryzyko = str(input())
+ryzyko = str(input().strip().lower())
 if kwota < 1000:
     print("Najpierw zbuduj poduszkę finansową")
-if horyzont < 2:
+elif horyzont < 2:
     print("Lokata lub konto oszczędnościowe")
-if ryzyko == "niskie": 
-    print("Obligacje skarbowe") 
-if ryzyko == "średnie": 
+elif ryzyko == "niskie":
+    print("Obligacje skarbowe")
+elif ryzyko == "średnie":
     print("Fundusz mieszany")
-if ryzyko == "wysokie" and horyzont >= 5: 
+elif ryzyko == "wysokie" and horyzont >= 5:
     print("Fundusz akcji (ETF)")
-if ryzyko == "wysokie" and horyzont < 5:
+elif ryzyko == "wysokie" and horyzont < 5:
     print("Fundusz mieszany")
 else:
     print("Nieznany profil ryzyka")
-

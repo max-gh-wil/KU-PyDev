@@ -20,4 +20,5 @@ print("Jak masz na nazwisko?")
 nazwisko = str(input())
 print("W którym roku się urodziłeś/aś?")
 rok_ur = int(input())
-print(f"Nazywam się {imie} {nazwisko} i w 2026 kończę 20 lat")
+wiek = CURRENT_YEAR - rok_ur
+print(f"Nazywam się {imie} {nazwisko} i w 2026 kończę {wiek} lat")
