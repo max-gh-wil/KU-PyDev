@@ -14,3 +14,35 @@
 contacts = {}
 
 # TODO: Twój kod poniżej
+
+while True:
+    try:
+        line = input().strip()
+    except EOFError:
+        break
+
+    if not line:
+        continue
+
+    parts = line.split()
+    command = parts[0]
+
+    if command == "koniec":
+        break
+    elif command == "dodaj" and len(parts) >= 3:
+        name = parts[1]
+        phone = parts[2]
+        contacts[name] = phone
+        print(f"Zapisano {name}")
+    elif command == "szukaj" and len(parts) >= 2:
+        name = parts[1]
+        print(contacts.get(name, "Brak kontaktu"))
+    elif command == "usuń" and len(parts) >= 2:
+        name = parts[1]
+        if name in contacts:
+            del contacts[name]
+        else:
+            print("Brak kontaktu")
+    elif command == "lista":
+        for name, phone in sorted(contacts.items()):
+            print(f"{name}: {phone}")

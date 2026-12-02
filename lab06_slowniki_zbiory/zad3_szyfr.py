@@ -14,3 +14,16 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 SHIFT = 3
 
 # TODO: Twój kod poniżej
+
+encrypt_map = {
+    ALPHABET[i]: ALPHABET[(i + SHIFT) % len(ALPHABET)] for i in range(len(ALPHABET))
+}
+decrypt_map = {v: k for k, v in encrypt_map.items()}
+
+mode = input().strip().lower()
+text = input().lower()
+
+mapping = encrypt_map if mode == "s" else decrypt_map
+result = "".join(mapping.get(ch, ch) for ch in text)
+
+print(result)
